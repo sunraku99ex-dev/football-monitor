@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap');
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+}
+
+/* Tailwind v4 makes the default border color currentColor; keep the v3 look. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  body {
+    background-color: #070a12;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+/*
+ * Design rule: neutral cards, one accent colour (emerald) for actions and live matches,
+ * and green / grey / red only for wins, draws and losses.
+ */
+@layer components {
+  .card {
+    background: #0d1422;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+  }
+
+  .card-interactive {
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .card-interactive:hover {
+    border-color: #334155;
+    background: #111a2b;
+  }
+
+  /* Pulsing dot, used only for matches that are live right now */
+  .live-pulse {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #10b981;
+    animation: pulse-ring 1.5s infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+
+    70% {
+      box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    }
+
+    100% {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+  }
+
+  .stadium-marker-pin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    background: #0d1422;
+    border: 1px solid #334155;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .stadium-marker-pin.is-live {
+    border-color: #10b981;
+  }
+
+  .stadium-marker-pin:hover {
+    border-color: #94a3b8;
+  }
+
+  .ticker-scroll {
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    animation: ticker-move 35s linear infinite;
+  }
+
+  .ticker-scroll:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes ticker-move {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Goal pop-up */
+  .goal-flash {
+    animation: goal-flash-anim 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes goal-flash-anim {
+    from {
+      background-color: rgba(16, 185, 129, 0.15);
+      border-color: #10b981;
+    }
+
+    to {
+      background-color: rgba(16, 185, 129, 0.35);
+      border-color: #34d399;
+    }
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1422;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: #070a12 !important;
+  font-family: var(--font-sans) !important;
+  border-radius: 12px;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #0d1422 !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155;
+  border-radius: 10px !important;
+}
+
+.leaflet-popup-tip {
+  background: #0d1422 !important;
+}

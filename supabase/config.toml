@@ -1,0 +1,9 @@
+# Supabase CLI configuration. Only the settings this project needs; everything else uses CLI defaults.
+project_id = "fc-webdev"
+
+[db]
+major_version = 17
+
+[functions.sync-football]
+# The function checks its own x-sync-secret header (sent by pg_cron), so no JWT is required.
+verify_jwt = false
